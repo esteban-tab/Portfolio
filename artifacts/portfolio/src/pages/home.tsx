@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowDown, Terminal, Layout, Palette, CheckCircle2, Server, ChevronDown, ChevronUp } from "lucide-react";
 import { useState } from "react";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
 import { MAIN_PROJECTS, SIDE_PROJECTS, ALL_TYPES } from "@/data/projects";
 import { useTheme } from "@/components/theme-provider";
 
@@ -356,16 +356,16 @@ function PortfolioSection() {
 import type { Project } from "@/data/projects";
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const [, setLocation] = useLocation();
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.05, duration: 0.5 }}
-      onClick={() => setLocation(`/project/${project.id}`)}
+    >
+    <Link
+      href={`/project/${project.id}`}
       data-testid={`project-card-${project.id}`}
-      className="group relative bg-card border border-border/50 rounded-2xl p-7 flex flex-col gap-5 hover:border-primary/40 transition-all duration-300 cursor-pointer hover:shadow-[0_0_40px_-12px_hsl(144,100%,50%,0.2)] hover:-translate-y-0.5"
+      className="group relative bg-card border border-border/50 rounded-2xl p-7 flex flex-col gap-5 hover:border-primary/40 transition-all duration-300 cursor-pointer hover:shadow-[0_0_40px_-12px_hsl(144,100%,50%,0.2)] hover:-translate-y-0.5 no-underline text-foreground block"
     >
       {/* Header */}
       <div className="flex justify-between items-start gap-4">
@@ -421,6 +421,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       <div className="absolute bottom-5 right-6 text-xs font-mono text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
         View details →
       </div>
+    </Link>
     </motion.div>
   );
 }

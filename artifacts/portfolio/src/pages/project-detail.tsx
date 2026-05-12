@@ -1,4 +1,4 @@
-import { useRoute, useLocation } from "wouter";
+import { useRoute, Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowLeft, Calendar, Building2, Layers } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
@@ -25,7 +25,6 @@ const fadeUp = {
 
 export default function ProjectDetail() {
   const [, params] = useRoute("/project/:id");
-  const [, setLocation] = useLocation();
   const { theme, toggle } = useTheme();
 
   const project = PROJECTS.find((p) => p.id === params?.id);
@@ -35,9 +34,9 @@ export default function ProjectDetail() {
       <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
         <div className="text-center">
           <p className="text-muted-foreground font-mono text-sm mb-4">Project not found.</p>
-          <button onClick={() => setLocation("/")} className="text-primary underline text-sm font-mono">
+          <Link href="/" className="text-primary underline text-sm font-mono">
             Back to portfolio
-          </button>
+          </Link>
         </div>
       </div>
     );
@@ -57,14 +56,14 @@ export default function ProjectDetail() {
       {/* Top bar */}
       <header className="fixed top-0 left-0 right-0 z-50 px-6 py-5 border-b border-border/40 backdrop-blur-md bg-background/80">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <button
+          <Link
+            href="/"
             data-testid="back-button"
-            onClick={() => setLocation("/")}
-            className="flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-primary transition-colors group"
+            className="flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-primary transition-colors group no-underline"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             Back to Portfolio
-          </button>
+          </Link>
           <div className="flex items-center gap-4">
             <span className="font-display font-bold text-base tracking-tight">ER.</span>
             <button
@@ -201,16 +200,13 @@ export default function ProjectDetail() {
 
         {/* Back CTA */}
         <div className="max-w-4xl mx-auto px-6 mt-24">
-          <motion.button
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            onClick={() => setLocation("/")}
-            className="group flex items-center gap-3 text-sm font-mono text-muted-foreground hover:text-primary transition-colors"
+          <Link
+            href="/"
+            className="group inline-flex items-center gap-3 text-sm font-mono text-muted-foreground hover:text-primary transition-colors no-underline"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             Back to all projects
-          </motion.button>
+          </Link>
         </div>
       </main>
     </div>
