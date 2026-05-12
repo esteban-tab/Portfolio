@@ -1,0 +1,37 @@
+
+Director of E-commerce & Frontend Strategy — 03/2025 – Present | Los Angeles, CA- https://growarber.com
+
+Architected a headless e-commerce storefront using Shopify Plus and React, increasing mobile conversion by 25%.
+Developed custom Webflow modules to streamline marketing landing page deployment, reducing GTM time by 40%.
+Optimized site performance and Core Web Vitals, achieving a 90+ Lighthouse score across all product collections.
+Lead cross-functional design-to-dev handoffs, ensuring pixel-perfect execution of complex brand interactions.
+Tech Stack: Shopify, Webflow, React, Tailwind CSS, JavaScript, GA4.
+
+www.cartstars.com
+
+ManiMe - https://manime.co
+Head of Brand & Product Design — 02/2020 – 02/2025 | Santa Monica, CA
+Directed the end-to-end UI/UX redesign of the D2C platform, resulting in a 15% lift in average order value (AOV).
+Engineered custom Shopify Liquid templates and JavaScript snippets to enhance 3D product customization tools.
+Standardized the company’s Design System, bridging Figma assets with reusable frontend components for scale.
+Scaled the digital storefront to handle 100k+ monthly active users through optimized asset delivery and clean code.
+Tech Stack: Shopify (Liquid), JavaScript, Figma, Adobe CC, HTML5/CSS3, Klaviyo.
+
+Bold.co
+Senior Product & Visual Designer — 02/2019 – 02/2020 | Bogotá, Colombia
+Designed and deployed a responsive fintech marketing site using Wordpress and custom CSS/JS integrations.
+Implemented interactive data visualizations to simplify complex financial product features for end-users.
+Tech Stack: WordPress, PHP, JavaScript, CSS3, Sketch.
+
+
+BRUJITA http://www.brujita.co
+DESIGN & INNOVATIONDigital Design Lead — 11/2016 – 03/2019 | Bogotá, Colombia
+Spearheaded digital transformation projects for diverse clients, utilizing Wix and Squarespace for rapid prototyping.
+Developed custom frontend themes for high-traffic blogs, focusing on accessibility and semantic HTML.
+Tech Stack: Wix, Squarespace, jQuery, HTML5, Adobe CC.
+
+Mirona
+Visual Designer — 06/2014 – 11/2016 | Bogotá, Colombia
+Created visual identities and digital assets for cross-platform marketing campaigns and social media.
+Designed and maintained internal CMS portals, improving content management efficiency for the creative team.
+Tech Stack: Adobe Suite, HTML/CSS, Contentful.

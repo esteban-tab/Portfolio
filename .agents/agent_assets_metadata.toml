@@ -1,0 +1,14 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "SKX1PBnc0216H39rJu8a5"
+uri = "file://artifacts/portfolio/public/abstract-hero.png"
+type = "image"
+title = "Dark abstract glassmorphism"
+
+[[generated]]
+id = "UQyPA0SPhyihKWqZi2o3V"
+uri = "file://artifacts/portfolio/public/tech-bg.png"
+type = "image"
+title = "Tech node network"
