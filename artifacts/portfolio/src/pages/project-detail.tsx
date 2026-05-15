@@ -1,6 +1,7 @@
 import { useRoute, Link } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowLeft, Calendar, Building2, Layers } from "lucide-react";
+import { ArrowLeft, Calendar, Building2, Layers, ExternalLink } from "lucide-react";
+import { useEffect } from "react";
 import { PROJECTS } from "@/data/projects";
 import { useTheme } from "@/components/theme-provider";
 
@@ -27,6 +28,10 @@ export default function ProjectDetail() {
   const [, params] = useRoute("/project/:id");
   const { theme, toggle } = useTheme();
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [params?.id]);
+
   const project = PROJECTS.find((p) => p.id === params?.id);
 
   if (!project) {
@@ -42,7 +47,9 @@ export default function ProjectDetail() {
     );
   }
 
-  const sections = [
+  const isDesignMode = project.displayMode === "design";
+
+  const caseStudySections = [
     { label: "Overview", content: project.overview },
     { label: "Goal", content: project.goal },
     { label: "Process", content: project.process },
@@ -51,13 +58,20 @@ export default function ProjectDetail() {
     { label: "Result", content: project.result },
   ];
 
+  const designSections = [
+    { label: "Overview", content: project.overview },
+    ...(project.whatWasDone ? [{ label: "What Was Done", content: project.whatWasDone }] : []),
+  ];
+
+  const sections = isDesignMode ? designSections : caseStudySections;
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Top bar */}
       <header className="fixed top-0 left-0 right-0 z-50 px-6 py-5 border-b border-border/40 backdrop-blur-md bg-background/80">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <Link
-            href="/"
+            href="/#portfolio"
             data-testid="back-button"
             className="flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-primary transition-colors group no-underline"
           >
@@ -113,55 +127,52 @@ export default function ProjectDetail() {
                 {project.tagline}
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-                {project.liveUrl && (
+              {project.outcome && (
+                <div className="mt-8 inline-flex items-center gap-3 px-5 py-3 bg-primary/10 border border-primary/30 rounded-xl">
+                  <span className="text-primary font-mono text-sm font-bold uppercase tracking-widest">Outcome</span>
+                  <span className="text-primary font-display text-2xl font-bold">{project.outcome}</span>
+                </div>
+              )}
+
+              {project.url && (
+                <div className="mt-5">
                   <a
-                    href={project.liveUrl}
+                    href={project.url}
                     target="_blank"
-                    rel="noreferrer noopener"
-                    className="inline-flex items-center justify-center rounded-2xl bg-primary px-5 py-3 text-sm font-semibold text-background transition hover:bg-primary/90"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border text-sm font-mono text-muted-foreground hover:text-primary hover:border-primary/50 transition-all group no-underline"
                   >
-                    View live website
+                    <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    Visit Live Website
+                    <span className="text-muted-foreground/50">→ {project.url.replace(/^https?:\/\//, "")}</span>
                   </a>
-                )}
-                {project.outcome && (
-                  <div className="inline-flex items-center gap-3 rounded-xl border border-primary/30 bg-primary/10 px-5 py-3">
-                    <span className="text-primary font-mono text-sm font-bold uppercase tracking-widest">Outcome</span>
-                    <span className="text-primary font-display text-2xl font-bold">{project.outcome}</span>
-                  </div>
-                )}
-              </div>
+                </div>
+              )}
             </motion.div>
           </div>
         </section>
 
-        {project.images?.length ? (
-          <section className="px-6 pt-16">
+        {/* Screenshot */}
+        {project.screenshot && (
+          <section className="px-6 pt-10 pb-0">
             <div className="max-w-4xl mx-auto">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="rounded-xl overflow-hidden border border-border/50 shadow-lg"
               >
-                <h2 className="font-display text-xl font-bold mb-6">Project images</h2>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {project.images.map((image, index) => (
-                    <div key={image} className="overflow-hidden rounded-3xl border border-border/40 bg-muted">
-                      <img
-                        src={image}
-                        alt={`${project.title} screenshot ${index + 1}`}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                  ))}
-                </div>
+                <img
+                  src={project.screenshot}
+                  alt={`${project.title} screenshot`}
+                  className="w-full h-auto block"
+                />
               </motion.div>
             </div>
           </section>
-        ) : null}
+        )}
 
-        {/* Case study sections */}
+        {/* Sections */}
         <section className="px-6 pt-16">
           <div className="max-w-4xl mx-auto space-y-16">
             {sections.map((sec, i) => (
@@ -196,50 +207,56 @@ export default function ProjectDetail() {
         {/* Stack & Tools */}
         <section className="px-6">
           <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <h2 className="font-display text-xl font-bold mb-6">Tech Stack</h2>
-              <div className="flex flex-wrap gap-2">
-                {project.stack.map((s) => (
-                  <span
-                    key={s}
-                    className="px-3 py-1.5 bg-primary/10 border border-primary/20 text-primary text-sm font-mono rounded-lg"
-                  >
-                    {s}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
+            {project.stack.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+              >
+                <h2 className="font-display text-xl font-bold mb-6">
+                  {isDesignMode ? "Platform & Stack" : "Tech Stack"}
+                </h2>
+                <div className="flex flex-wrap gap-2">
+                  {project.stack.map((s) => (
+                    <span
+                      key={s}
+                      className="px-3 py-1.5 bg-primary/10 border border-primary/20 text-primary text-sm font-mono rounded-lg"
+                    >
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            )}
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              <h2 className="font-display text-xl font-bold mb-6">Tools Used</h2>
-              <div className="flex flex-wrap gap-2">
-                {project.tools.map((t) => (
-                  <span
-                    key={t}
-                    className="px-3 py-1.5 bg-secondary border border-border text-secondary-foreground text-sm font-mono rounded-lg"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
+            {project.tools.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+              >
+                <h2 className="font-display text-xl font-bold mb-6">Tools Used</h2>
+                <div className="flex flex-wrap gap-2">
+                  {project.tools.map((t) => (
+                    <span
+                      key={t}
+                      className="px-3 py-1.5 bg-secondary border border-border text-secondary-foreground text-sm font-mono rounded-lg"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            )}
           </div>
         </section>
 
         {/* Back CTA */}
         <div className="max-w-4xl mx-auto px-6 mt-24">
           <Link
-            href="/"
+            href="/#portfolio"
             className="group inline-flex items-center gap-3 text-sm font-mono text-muted-foreground hover:text-primary transition-colors no-underline"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
