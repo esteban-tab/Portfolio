@@ -113,15 +113,53 @@ export default function ProjectDetail() {
                 {project.tagline}
               </p>
 
-              {project.outcome && (
-                <div className="mt-8 inline-flex items-center gap-3 px-5 py-3 bg-primary/10 border border-primary/30 rounded-xl">
-                  <span className="text-primary font-mono text-sm font-bold uppercase tracking-widest">Outcome</span>
-                  <span className="text-primary font-display text-2xl font-bold">{project.outcome}</span>
-                </div>
-              )}
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex items-center justify-center rounded-2xl bg-primary px-5 py-3 text-sm font-semibold text-background transition hover:bg-primary/90"
+                  >
+                    View live website
+                  </a>
+                )}
+                {project.outcome && (
+                  <div className="inline-flex items-center gap-3 rounded-xl border border-primary/30 bg-primary/10 px-5 py-3">
+                    <span className="text-primary font-mono text-sm font-bold uppercase tracking-widest">Outcome</span>
+                    <span className="text-primary font-display text-2xl font-bold">{project.outcome}</span>
+                  </div>
+                )}
+              </div>
             </motion.div>
           </div>
         </section>
+
+        {project.images?.length ? (
+          <section className="px-6 pt-16">
+            <div className="max-w-4xl mx-auto">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+              >
+                <h2 className="font-display text-xl font-bold mb-6">Project images</h2>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {project.images.map((image, index) => (
+                    <div key={image} className="overflow-hidden rounded-3xl border border-border/40 bg-muted">
+                      <img
+                        src={image}
+                        alt={`${project.title} screenshot ${index + 1}`}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            </div>
+          </section>
+        ) : null}
 
         {/* Case study sections */}
         <section className="px-6 pt-16">
